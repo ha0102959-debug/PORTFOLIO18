@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>Heart Animation</title>
+<style>
+body{
+  margin:0;
+  background:black;
+  overflow:hidden;
+}
+canvas{
+  display:block;
+}
+</style>
+</head>
+<body>
+
+<canvas id="c"></canvas>
+
+<script>
+const canvas = document.getElementById("c");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particles = [];
+let heartPoints = [];
+
+// معادلة القلب
+for(let t=0; t<Math.PI*2; t+=0.05){
+  let x = 16*Math.pow(Math.sin(t),3);
+  let y = 13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t);
+
+  heartPoints.push({
+    x: canvas.width/2 + x*15,
+    y: canvas.height/2 - y*15
+  });
+}
+
+// إنشاء النقط
+heartPoints.forEach(p=>{
+  particles.push({
+    x: Math.random()*canvas.width,
+    y: Math.random()*canvas.height,
+    tx: p.x,
+    ty: p.y
+  });
+});
+
+function animate(){
+  ctx.fillStyle="rgba(0,0,0,0.2)";
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+
+  ctx.fillStyle="red";
+
+  particles.forEach(p=>{
+    p.x += (p.tx - p.x)*0.05;
+    p.y += (p.ty - p.y)*0.05;
+
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,2,0,Math.PI*2);
+    ctx.fill();
+  });
+
+  requestAnimationFrame(animate);
+}
+
+animate();
+</script>
+
+</body>
+</html>
